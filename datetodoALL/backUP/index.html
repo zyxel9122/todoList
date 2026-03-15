@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DateTodo — Ежедневник</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>📅 DateTodo</h1>
+            <div id="authControls">
+                <button id="loginBtn">Вход</button>
+                <button id="registerBtn">Регистрация</button>
+                <button id="logoutBtn" style="display:none;">Выход</button>
+                <span id="usernameDisplay" style="margin-left: 10px;"></span>
+            </div>
+        </header>
+
+        <!-- Модальное окно для входа/регистрации -->
+        <div id="authModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle">Вход</h2>
+                <form id="authForm">
+                    <input type="text" id="authUsername" placeholder="Логин" required>
+                    <input type="password" id="authPassword" placeholder="Пароль" required>
+                    <button type="submit">Войти</button>
+                </form>
+                <p id="authError" style="color:red;"></p>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Левая колонка: календарь и навигация -->
+            <div class="calendar-panel">
+                <div class="date-navigation">
+                    <button id="prevDayBtn">←</button>
+                    <span id="currentDateDisplay"></span>
+                    <button id="nextDayBtn">→</button>
+                </div>
+                <button id="todayBtn">Сегодня</button>
+                <div id="miniCalendar" class="mini-calendar"></div>
+            </div>
+
+            <!-- Правая колонка: задачи -->
+            <div class="tasks-panel">
+                <h2>Задачи на <span id="selectedDateTitle"></span></h2>
+                <div class="task-input">
+                    <input type="text" id="newTaskInput" placeholder="Новая задача...">
+                    <button id="addTaskBtn">+</button>
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="active">Активные</button>
+                    <button class="filter-btn" data-filter="completed">Выполненные</button>
+                </div>
+                <ul id="tasksList"></ul>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
